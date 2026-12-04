@@ -1,0 +1,8 @@
+# Kill Mode Desktop helper - Python packages
+# Install with:   py -3.11 -m pip install -r requirements.txt
+psutil          # CPU, RAM, network, running apps
+nvidia-ml-py    # GPU %, GPU temp, VRAM (provides the "pynvml" module)
+pywin32         # Windows integration (app names, COM for WMI)
+WMI             # CPU temperature from LibreHardwareMonitor
+pystray         # the red-eye tray icon
+Pillow          # draws the tray icon

@@ -1,0 +1,7 @@
+# Kill Mode Desktop - voice (stage 4) packages
+# Installed into the portable runtime by setup\4_get_voice.bat
+faster-whisper>=1.0.3   # Whisper speech-to-text on the CPU (includes the Silero VAD)
+sounddevice             # microphone
+numpy
+rapidfuzz               # spelling similarity for command matching
+jellyfish               # "sounds like" codes for command matching (accents)
