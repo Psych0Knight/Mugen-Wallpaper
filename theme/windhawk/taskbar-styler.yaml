@@ -1,0 +1,64 @@
+# Kill Mode - Windows 11 Taskbar Styler (Windhawk)  v2.1  2026-12-02
+# v2.1: solid black (no see-through), blood red #A30000 accents.
+# Paste into: Windhawk -> Windows 11 Taskbar Styler -> Settings -> Textual mode
+#
+# v2.0 (feedback): the taskbar is VISIBLE again, on auto-hide - it slides up
+# when the mouse touches the bottom edge, so the tray (Lively, Proton VPN,
+# volume...) is always reachable. Themed: near-black solid black glass, a red
+# edge line, red "app is open" indicators, Kill Mode red hover.
+# Want it locked away completely instead? The TASKBAR button next to
+# PASSIVE / KILL / SLEEP on the wallpaper does that (and undoes it).
+#
+# Also themes: Alt+Tab, window thumbnails, right-click menus, tooltips.
+theme: ''
+controlStyles:
+  # Taskbar background: dark black glass, red top edge
+  - target: Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill=#FF0A0A0A
+  - target: Rectangle#BackgroundStroke
+    styles:
+      - Fill=#FFA30000
+      - Height=1
+  # "App is open" indicator under each icon
+  - target: Rectangle#RunningIndicator
+    styles:
+      - Fill=#FFA30000
+  # Icon hover / pressed highlight
+  - target: Taskbar.TaskListButtonPanel > Border#BackgroundElement
+    styles:
+      - Background@PointerOver=#33A30000
+      - Background@Pressed=#55A30000
+      - CornerRadius=0
+  # Thumbnail / jump-list flyout background
+  - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill=#FF0F0F0F
+  - target: TextBlock#DisplayNameTextBlock
+    styles:
+      - Foreground=#FFE8D8D0
+  # Alt+Tab
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement
+    styles:
+      - Background=Transparent
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList
+    styles:
+      - Background=#FF080808
+  - target: TextBlock#DisplayName
+    styles:
+      - Foreground=#FFE8D8D0
+  # Right-click menus + tooltips
+  - target: MenuFlyoutPresenter
+    styles:
+      - CornerRadius=0
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - Background=#FF0F0F0F
+      - BorderBrush=#FFA30000
+      - BorderThickness=1
+  - target: ToolTip > ContentPresenter#LayoutRoot
+    styles:
+      - Background=#FF0F0F0F
+      - BorderBrush=#FF4A0A0A
+      - BorderThickness=1
+      - CornerRadius=0

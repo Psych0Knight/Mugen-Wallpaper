@@ -1,0 +1,25 @@
+# Kill Mode - Windows 11 Notification Center Styler (Windhawk)
+# Paste into: Windhawk -> Windows 11 Notification Center Styler -> Settings -> Textual mode
+# Notifications, calendar, quick settings (Win+A), media controls, jump lists:
+# near-black panels, square corners, thin dim-red border, no shadows.
+theme: ''
+controlStyles:
+  - target: Grid#NotificationCenterGrid, Grid#CalendarCenterGrid, Grid#ControlCenterRegion, Grid#MediaTransportControlsRegion
+    styles:
+      - Background=#FF0F0F0F
+      - BorderBrush=#FF4A0A0A
+      - BorderThickness=1
+      - CornerRadius=0
+      - Shadow:=
+  - target: Border#ToastBackgroundBorder, Border#ToastBackgroundBorder2
+    styles:
+      - Background=#FF0F0F0F
+      - BorderBrush=#FFA30000
+      - BorderThickness=1
+      - CornerRadius=0
+      - Shadow:=
+  - target: Border#JumpListRestyledAcrylic
+    styles:
+      - Background=#FF0F0F0F
+      - CornerRadius=0
+      - Shadow:=

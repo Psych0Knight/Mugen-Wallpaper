@@ -1,0 +1,10 @@
+{
+  "_comment": "Kill Mode theme palette v2.1: dark mode with blood-red accents (neutral blacks, red only as an accent). The wallpaper keeps its own glowing reds.",
+  "void": "#080808",
+  "panel": "#0F0F0F",
+  "red": "#A30000",
+  "ember": "#C00000",
+  "dim": "#4A0A0A",
+  "deep": "#5C0000",
+  "bone": "#E8D8D0"
+}

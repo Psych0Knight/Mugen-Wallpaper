@@ -1,0 +1,99 @@
+# Kill Mode - Windows 11 Start Menu Styler (Windhawk)  v2.1  2026-12-02
+# v2.1 (feedback: "dark mode with blood red accents"): solid black, no blurred
+# see-through glass; blood red #A30000 border and hover instead of bright red.
+# Paste into: Windhawk -> Windows 11 Start Menu Styler -> Settings -> Textual mode
+# (setup\3_apply_theme also copies this to theme\windhawk\ready\ - same content.)
+#
+# v2.0 (feedback: "pressing the Win key, the background is still Windows-themed"):
+# rewritten for the REDESIGNED Start menu on Windows 11 24H2/25H2. No picture
+# background any more (that's what didn't load) - a dark blurred
+# glass with a red border, square corners, red hover on every item, dark
+# search box, themed right-click menus and tooltips. Original Kill Mode theme.
+theme: ''
+controlStyles:
+  # The whole Start menu panel
+  - target: Border#AcrylicBorder
+    styles:
+      - Background=#FF0B0B0B
+      - BorderBrush=#FFA30000
+      - BorderThickness=1
+      - CornerRadius=0
+  - target: Border#AcrylicOverlay
+    styles:
+      - Visibility=Collapsed
+  - target: Border#dropshadow
+    styles:
+      - CornerRadius=0
+  - target: Border#StartDropShadow
+    styles:
+      - CornerRadius=0
+  # Inner panels / cards
+  - target: Border#BorderElement
+    styles:
+      - Background=#FF141414
+      - BorderBrush=#FF4A0A0A
+      - CornerRadius=0
+  - target: Border#LayerBorder
+    styles:
+      - Background=Transparent
+  - target: Border#AppBorder
+    styles:
+      - Background=#FF141414
+      - CornerRadius=0
+  - target: Border#AccentAppBorder
+    styles:
+      - Background=#FF141414
+      - CornerRadius=0
+  # Search box
+  - target: StartMenu.SearchBoxToggleButton > Grid > Border#BorderElement
+    styles:
+      - Background=#FF090909
+      - BorderBrush=#FF4A0A0A
+      - CornerRadius=0
+  - target: Border#TaskbarSearchBackground
+    styles:
+      - Background=#FF090909
+      - CornerRadius=0
+  # Hover / pressed on apps, folders, buttons
+  - target: ListViewItem > Grid#ContentBorder@CommonStates
+    styles:
+      - Background@PointerOver=#33A30000
+      - Background@Pressed=#55A30000
+      - CornerRadius=0
+  - target: StartDocked.AppListViewItem > Grid@CommonStates > Border
+    styles:
+      - Background@PointerOver=#33A30000
+      - Background@Pressed=#55A30000
+      - CornerRadius=0
+  - target: StartDocked.NavigationPaneButton#UserTileButton > Grid@CommonStates > Border
+    styles:
+      - Background@PointerOver=#33A30000
+      - CornerRadius=0
+  - target: StartDocked.NavigationPaneButton#PowerButton > Grid@CommonStates > Border
+    styles:
+      - Background@PointerOver=#33A30000
+      - CornerRadius=0
+  - target: Button#ShowAllAppsButton > ContentPresenter@CommonStates
+    styles:
+      - Background@PointerOver=#33A30000
+      - CornerRadius=0
+  # Folder pop-out
+  - target: StartMenu.FolderModal > Grid > Border
+    styles:
+      - Background=#FF0B0B0B
+      - BorderBrush=#FFA30000
+      - BorderThickness=1
+      - CornerRadius=0
+  # Right-click menus + tooltips
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - Background=#FF0F0F0F
+      - BorderBrush=#FFA30000
+      - BorderThickness=1
+      - CornerRadius=0
+  - target: ToolTip > ContentPresenter#LayoutRoot
+    styles:
+      - Background=#FF0F0F0F
+      - BorderBrush=#FF4A0A0A
+      - BorderThickness=1
+      - CornerRadius=0

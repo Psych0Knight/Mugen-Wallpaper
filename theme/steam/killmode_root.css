@@ -1,0 +1,24 @@
+/* Kill Mode colours for the SpaceTheme Steam skin (Millennium).
+   Preferred: enter these in Millennium -> Themes -> SpaceTheme -> colour settings.
+   Alternative: replace the contents of
+     <Steam folder>\steamui\skins\SpaceTheme for Steam\src\css\root.css
+   with this file (a SpaceTheme update will undo it - just copy it again). */
+:root {
+    --st-accent-1: 163, 0, 0;
+    --st-accent-2: 192, 0, 0;
+    --st-color-1: 15, 15, 15;
+    --st-color-2: 24, 24, 24;
+    --st-color-3: 18, 18, 18;
+    --st-color-4: 21, 21, 21;
+    --st-color-5: 38, 38, 38;
+    --st-color-6: 32, 32, 32;
+    --st-background: 8, 8, 8;
+    --st-red: 192, 0, 0;
+    --st-red-hover: 200, 30, 30;
+    --st-green: 36, 166, 90;
+    --st-green-hover: 39, 185, 100;
+    --st-blue: 163, 0, 0;
+    --st-blue-hover: 192, 0, 0;
+    --st-yellow: 239, 141, 75;
+    --st-yellow-hover: 239, 141, 75;
+}

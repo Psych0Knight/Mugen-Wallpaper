@@ -1,0 +1,85 @@
+{
+    "name": "Kill Mode",
+    "description": "Kill Mode Desktop for Opera GX: black theme with blood-red accents, the eye wallpaper, quiet low UI sounds, red scrollbars and selection on every site, and a red-line shader.",
+    "developer":
+    {
+        "name": "PsychoKnight"
+    },
+    "icons":
+    {
+        "512": "icon_512.png"
+    },
+    "manifest_version": 3,
+    "mod":
+    {
+        "license": "license.txt",
+        "payload":
+        {
+            "browser_sounds":
+            {
+                "CLICK": ["sound/click.wav"],
+                "FEATURE_SWITCH_OFF": ["sound/switch_off.wav"],
+                "FEATURE_SWITCH_ON": ["sound/switch_on.wav"],
+                "IMPORTANT_CLICK": ["sound/important_click.wav"],
+                "LEVEL_UPGRADE": ["sound/level_up.wav"],
+                "LIMITER_OFF": ["sound/switch_off.wav"],
+                "LIMITER_ON": ["sound/switch_on.wav"],
+                "SWITCH_TOGGLE": ["sound/toggle.wav"],
+                "TAB_CLOSE": ["sound/tab_close.wav"],
+                "TAB_INSERT": ["sound/tab_insert.wav"],
+                "TAB_SLASH": ["sound/tab_slash.wav"]
+            },
+            "keyboard_sounds":
+            {
+                "TYPING_BACKSPACE": ["keyboard/key_backspace.wav"],
+                "TYPING_ENTER": ["keyboard/key_enter.wav"],
+                "TYPING_LETTER": ["keyboard/key_1.wav", "keyboard/key_2.wav", "keyboard/key_3.wav"],
+                "TYPING_SPACE": ["keyboard/key_space.wav"]
+            },
+            "page_styles":
+            [
+                {
+                    "css": ["webmodding/global.css"],
+                    "matches": ["https://*/*", "http://*/*"]
+                }
+            ],
+            "shaders":
+            {
+                "Kill Mode - Red Line":
+                {
+                    "path": "shader/redline.txt"
+                }
+            },
+            "theme":
+            {
+                "dark":
+                {
+                    "gx_accent": { "h": 0, "s": 100, "l": 32 },
+                    "gx_secondary_base": { "h": 0, "s": 0, "l": 3 }
+                },
+                "light":
+                {
+                    "gx_accent": { "h": 0, "s": 100, "l": 32 },
+                    "gx_secondary_base": { "h": 0, "s": 0, "l": 3 }
+                }
+            },
+            "wallpaper":
+            {
+                "dark":
+                {
+                    "image": "wallpaper/dark.png",
+                    "text_color": "#E8D8D0",
+                    "text_shadow": "#000000"
+                },
+                "light":
+                {
+                    "image": "wallpaper/dark.png",
+                    "text_color": "#E8D8D0",
+                    "text_shadow": "#000000"
+                }
+            }
+        },
+        "schema_version": 1
+    },
+    "version": "1.4"
+}

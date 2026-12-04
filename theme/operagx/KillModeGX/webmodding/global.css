@@ -1,0 +1,10 @@
+/* Kill Mode - applied to every website (Opera GX web modding).
+   Only small things that work on any site: text selection, scrollbars, form
+   accent colour. All solid blood red (#A30000), no see-through tints.
+   Turn it off per mod in GX: GX Mods -> Kill Mode -> Web modding. */
+::selection { background: #a30000; color: #f0e4dc; }
+::-webkit-scrollbar { width: 10px; height: 10px; background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #5c0000; border: 2px solid #0a0a0a; }
+::-webkit-scrollbar-thumb:hover { background: #a30000; }
+::-webkit-scrollbar-corner { background: #0a0a0a; }
+:root { accent-color: #a30000; }

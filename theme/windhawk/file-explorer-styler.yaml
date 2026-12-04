@@ -1,0 +1,32 @@
+# Kill Mode - Windows 11 File Explorer Styler (Windhawk)
+# Paste into: Windhawk -> Windows 11 File Explorer Styler -> Settings -> Textual mode
+# The file list itself can't be styled (Windows limit) - dark mode + the red
+# accent colour cover it.
+theme: ''
+controlStyles:
+  - target: Grid#NavigationBarControlGrid
+    styles:
+      - Background=#FF0F0F0F
+  - target: FileExplorerExtensions.CommandBarControl_Wave1 > Grid, Grid#CommandBarControlRootGrid
+    styles:
+      - Background=#FF0B0B0B
+  - target: FileExplorerExtensions.AddressBarControl > Grid#PART_LayoutRoot
+    styles:
+      - Background=#FF171717
+      - CornerRadius=0
+  - target: Grid#HomeViewRootGrid
+    styles:
+      - Background=#FF080808
+  - target: Grid#DetailsViewControlRootGrid
+    styles:
+      - Background=#FF0B0B0B
+  - target: CommandBarOverflowPresenter#SecondaryItemsControl > Grid#LayoutRoot
+    styles:
+      - Background=#FF0F0F0F
+      - BorderBrush=#FFA30000
+      - BorderThickness=1
+      - CornerRadius=0
+  - target: AppBarButton > Grid#Root@CommonStates > Border#AppBarButtonInnerBorder
+    styles:
+      - Background@PointerOver:=<SolidColorBrush Color="#A30000" Opacity="0.25"/>
+      - Background@Pressed:=<SolidColorBrush Color="#C00000" Opacity="0.4"/>

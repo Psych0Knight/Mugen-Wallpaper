@@ -1,0 +1,18 @@
+// Kill Mode - Red Line (Opera GX page shader, SkSL)
+// A light touch: warms colours slightly toward red, adds faint scanlines and a
+// soft vignette. Pages stay readable. Pick it in GX: Mods -> Shaders.
+uniform shader iChunk;
+uniform float2 iChunkOffset;
+uniform float2 iContentSize;
+
+vec4 main(vec2 xy)
+{
+    vec4 c = iChunk.eval(xy);
+    vec2 g = xy + iChunkOffset;
+    float line = 0.965 + 0.035 * step(1.0, mod(g.y, 3.0));
+    vec2 uv = g / max(iContentSize, vec2(1.0));
+    vec2 d = uv - 0.5;
+    float vig = 1.0 - 0.35 * dot(d, d);
+    vec3 col = c.rgb * vec3(1.05, 0.94, 0.9);
+    return vec4(col * line * vig, c.a);
+}
