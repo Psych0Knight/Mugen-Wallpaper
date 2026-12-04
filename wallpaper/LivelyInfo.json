@@ -1,0 +1,14 @@
+{
+  "AppVersion": "3.0.0.0",
+  "Title": "Kill Mode - Mugen",
+  "Thumbnail": "thumbnail.jpg",
+  "Preview": "preview.jpg",
+  "Desc": "Kill Mode Desktop - Mugen theme. An animated red eye watches your desktop: Passive / Kill / Sleep modes, an app dock, clock, weather and vitals. Needs the Kill Mode helper (START_HERE.bat). One wallpaper for every screen - wide screens get the eye, others the side scene (set 'Screen role' in Customise).",
+  "Author": "PsychoKnight",
+  "License": "MIT",
+  "Contact": "https://www.patreon.com/cw/PsychoKnight",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--audio --system-information --system-nowplaying --pause-event true",
+  "IsAbsolutePath": false
+}

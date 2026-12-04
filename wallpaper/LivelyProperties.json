@@ -1,0 +1,69 @@
+{
+  "screenRole": {
+    "text": "Screen role",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Auto (wide = main, 16:10 = side)",
+      "Main screen (eye + launcher)",
+      "Side screen (HUD wall)"
+    ],
+    "help": "Which layout this screen shows. Auto picks Main for the 1920x1080 and Side for the 1680x1050."
+  },
+  "intensity": {
+    "text": "Intensity",
+    "type": "slider",
+    "value": 60,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "help": "0 = calm and atmospheric, 100 = full sci-fi (more motion, scanlines, glitches)."
+  },
+  "rain": {
+    "text": "Rain on glass",
+    "type": "checkbox",
+    "value": true,
+    "help": "Fine red-lit rain streaks over the background."
+  },
+  "eyeTracking": {
+    "text": "Eye follows mouse",
+    "type": "checkbox",
+    "value": true,
+    "help": "The eye slowly turns toward the mouse pointer."
+  },
+  "kanji": {
+    "text": "Kanji accents",
+    "type": "checkbox",
+    "value": true,
+    "help": "Small kanji in corners and dividers."
+  },
+  "clock24": {
+    "text": "24-hour clock",
+    "type": "checkbox",
+    "value": true,
+    "help": "Off = 12-hour clock with AM/PM."
+  },
+  "idleTrance": {
+    "text": "Idle trance",
+    "type": "checkbox",
+    "value": true,
+    "help": "After a few minutes without input, the HUD dissolves into ink and rain. Time is set in the helper's settings.json."
+  },
+  "dawnGlow": {
+    "text": "Real dawn glow",
+    "type": "checkbox",
+    "value": true,
+    "help": "A red-orange glow rises at the real sunrise."
+  },
+  "helperPort": {
+    "text": "Helper port",
+    "type": "textbox",
+    "value": "47474",
+    "help": "Must match 'port' in the helper's config\\settings.json."
+  },
+  "infoLabel": {
+    "text": "Kill Mode Desktop v1.0 - modes are switched by the helper (Numpad 7+4 or its tray icon).",
+    "type": "label",
+    "value": "Kill Mode Desktop v1.0"
+  }
+}

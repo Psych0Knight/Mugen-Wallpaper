@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  Kill Mode Desktop — Lively wallpaper (v1.4, 2026-12-01)
+  One wallpaper, two layouts: "main" (eye + launcher, 1920x1080) and "side"
+  (atmosphere + clock, 1680x1050). Mode (Passive / Kill / Sleep) comes from
+  the helper.
+  Preview in a normal browser: index.html?role=main&mode=kill&demo=1
+  v1.3: SYS settings panel (bottom-left of the main screen) - autostart
+        switches, quit, emergency stop. See js/settings.js.
+  v1.4: cinematic rebuild - WebGL eye with eyelids (js/eyegl.js), embers +
+        ash + ignition effects (js/fx.js), side screen wall removed.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kill Mode Desktop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/killmode.css">
+</head>
+<body class="mode-passive role-main booting">
+
+  <!-- Layer 1: ink smoke / rain / dawn (WebGL) -->
+  <canvas id="bg"></canvas>
+
+  <!-- Layer 2: the eye itself (WebGL) and, on top, its HUD rings + launcher arcs (2D) -->
+  <canvas id="eyegl"></canvas>
+  <canvas id="eye"></canvas>
+
+  <!-- Layer 3: embers + ash (both screens) -->
+  <canvas id="fx"></canvas>
+
+  <!-- Layer 4: HUD (DOM) -->
+  <div id="hud">
+
+    <!-- ── MAIN SCREEN ─────────────────────────────────────────────── -->
+    <section id="main-hud" class="only-main">
+      <div id="mode-readout" class="corner tl">
+        <div class="readout-glyph kanji" id="mode-glyph">静</div>
+        <div class="readout-body">
+          <div class="readout-title"><span class="dim">MODE //</span> <span id="mode-name">PASSIVE</span></div>
+          <ul class="readout-lines" id="status-lines">
+            <li><i class="dot" id="st-helper"></i><span>HELPER</span><b id="st-helper-t">LINKING</b></li>
+            <li><i class="dot" id="st-vpn"></i><span>VPN</span><b id="st-vpn-t">--</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="clock-main" class="corner tr">
+        <div class="clock-time" id="cm-time">--:--</div>
+        <div class="clock-date" id="cm-date">---</div>
+        <div class="clock-sub" id="cm-sub"></div>
+      </div>
+
+      <div id="active-list" class="side-list">
+        <div class="list-head"><span class="kanji">動</span> ACTIVE</div>
+        <ul id="active-items"></ul>
+      </div>
+
+      <div id="ring"></div>
+      <div id="fan"></div>
+
+      <div id="fav-strip"></div>
+      <div id="listen-tag"><i></i> <span id="listen-text">LISTENING</span></div>
+      <div id="passive-clock"><span id="pc-time">--:--</span><span id="pc-date"></span></div>
+
+      <!-- SYS: settings + failsafe (the tray is hidden once Windhawk is set up) -->
+      <button id="sys-btn" title="Settings"><span class="kanji">設</span> SYS</button>
+      <!-- Clickable mode switch (backup for the 7+4 hotkey; works even if the helper link is down) -->
+      <div id="mode-switch">
+        <button data-mode="passive" title="Passive Mode"><span class="kanji">静</span> PASSIVE</button>
+        <button data-mode="kill" title="Kill Mode"><span class="kanji">殺</span> KILL</button>
+        <button data-mode="sleep" title="Sleep Mode"><span class="kanji">眠</span> SLEEP</button>
+        <button class="tb-btn" id="tb-btn" title="Lock the taskbar away / back to auto-hide"><span class="kanji">帯</span> TASKBAR</button>
+      </div>
+      <div id="settings">
+        <div class="st-head">
+          <span><span class="kanji">設</span> SYSTEM</span>
+          <button id="sys-close" title="Close">✕</button>
+        </div>
+        <!-- v2.8: three tabs - SYSTEM (as before), DOCK (edit categories), WIDGETS (show/hide + mode lock) -->
+        <div class="st-tabs">
+          <button data-tab="sys" class="on">SYSTEM</button>
+          <button data-tab="dock">DOCK</button>
+          <button data-tab="widgets">WIDGETS</button>
+        </div>
+        <div class="st-pane on" data-pane="sys">
+        <div class="st-row" data-key="start_at_login">
+          <span class="st-l">START AT LOGIN</span><button class="st-v">--</button><div class="st-sub"></div>
+        </div>
+        <div class="st-row" data-key="windhawk_at_login">
+          <span class="st-l">WINDHAWK AT LOGIN</span><button class="st-v">--</button><div class="st-sub"></div>
+        </div>
+        <div class="st-row" data-key="hide_taskbar">
+          <span class="st-l">TASKBAR</span><button class="st-v">--</button><div class="st-sub"></div>
+        </div>
+        <div class="st-row" data-key="voice">
+          <span class="st-l">VOICE</span><button class="st-v">--</button><div class="st-sub"></div>
+        </div>
+        <div class="st-row" data-key="weather_city">
+          <span class="st-l">WEATHER CITY</span><button class="st-v">--</button><div class="st-sub"></div>
+        </div>
+        <div class="st-row" data-key="start_mode">
+          <span class="st-l">START MODE</span><button class="st-v">--</button><div class="st-sub"></div>
+        </div>
+        <div class="st-actions">
+          <button data-act="rescan">RESCAN APPS</button>
+          <button data-act="open_config">CONFIG</button>
+          <button data-act="open_log">LOG</button>
+          <button data-act="open_lively">LIVELY</button>
+        </div>
+        <div class="st-danger">
+          <button data-act="restart">RESTART HELPER</button>
+          <button data-act="quit">QUIT HELPER</button>
+          <button data-act="emergency_stop" class="em">EMERGENCY STOP</button>
+        </div>
+        </div>
+        <div class="st-pane" data-pane="dock" id="st-dock"></div>
+        <div class="st-pane" data-pane="widgets" id="st-widgets"></div>
+        <div class="st-msg" id="st-msg"></div>
+        <div class="st-foot" id="st-foot"></div>
+      </div>
+    </section>
+
+    <!-- ── SIDE SCREEN (v1.4: no wall - smoke, embers, one huge glyph) ── -->
+    <section id="side-hud" class="only-side">
+      <div id="side-glyph" class="kanji">静</div>
+
+      <!-- Vitals: floating readouts, only when asked ("show vitals" / click) -->
+      <div id="side-vitals">
+        <div class="sv-head"><span class="kanji">脈</span> VITALS</div>
+        <div class="sv-row" style="--i:0"><span>CPU</span><b id="sv-cpu">--</b><em id="sv-ctemp"></em></div>
+        <div class="sv-row" style="--i:1"><span>GPU</span><b id="sv-gpu">--</b><em id="sv-gtemp"></em></div>
+        <div class="sv-row" style="--i:2"><span>RAM</span><b id="sv-ram">--</b><em id="sv-ramt"></em></div>
+        <div class="sv-row" style="--i:3"><span>VRAM</span><b id="sv-vram">--</b><em id="sv-vramt"></em></div>
+        <div class="sv-row" style="--i:4"><span>NET</span><b id="sv-net">--</b><em id="sv-netup"></em></div>
+        <div class="sv-row" style="--i:5"><span>VPN</span><b id="sv-vpn">--</b><em id="sv-vpnsub"></em></div>
+        <div class="sv-row sv-track" style="--i:6"><span>AUDIO</span><b id="sv-track">--</b><em id="sv-artist"></em></div>
+      </div>
+
+      <div id="side-clock">
+        <div class="sc-time" id="sc-time">--:--</div>
+        <div class="sc-date" id="sc-date">---</div>
+        <div class="sc-weather"><span class="kanji" id="sc-wglyph">空</span> <span id="sc-weather">--</span></div>
+        <div class="sc-event" id="sc-event"></div>
+      </div>
+    </section>
+
+    <!-- ── SHARED ──────────────────────────────────────────────────── -->
+    <div id="mode-flash"><span class="kanji" id="mf-glyph">殺</span><span id="mf-text">KILL MODE</span></div>
+    <div id="toast"></div>
+    <div id="suggest">
+      <div class="sg-head"><span class="kanji">問</span> DID YOU MEAN</div>
+      <div class="sg-heard" id="sg-heard"></div>
+      <div class="sg-opts" id="sg-opts"></div>
+      <div class="sg-hint">CLICK ONE · TAP 7+4 = FIRST · IGNORE TO CANCEL</div>
+    </div>
+    <div id="offline-tag">
+      <b>HELPER LINK DOWN</b>
+      <span>The wallpaper can't reach the helper. Hotkey + voice still work. Run start_helper.bat, or send logs\helper.log.</span>
+    </div>
+  </div>
+
+  <!-- Layer 5: scanlines, cinema moments (bars, red flash), sleep veil -->
+  <div id="scanlines"></div>
+  <div id="redflash"></div>
+  <div id="sleep-veil"></div>
+  <!-- Sleep: just the time, top right (click it to wake to Passive) -->
+  <div id="sleep-clock" title="Wake">--:--</div>
+
+  <script src="js/util.js"></script>
+  <script src="js/bridge.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/eyegl.js"></script>
+  <script src="js/eye.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/launcher.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
