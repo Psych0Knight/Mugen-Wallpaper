@@ -1,0 +1,14 @@
+# Made on each PC by setup - never commit these
+runtime/
+config/
+logs/
+apps/
+installers/
+setup/backup/
+theme/windhawk/ready/
+theme/voice/
+theme/voice_audition/
+KillMode_Wallpaper.zip
+AUTOSTART_OFF.txt
+__pycache__/
+*.pyc
