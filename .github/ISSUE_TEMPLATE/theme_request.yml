@@ -1,0 +1,70 @@
+name: 🎨 Theme request
+description: Suggest a new Kill Mode theme. The more detail, the better.
+title: "[Theme] "
+labels: ["theme request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Kill Mode themes are **original designs**. They can be *inspired by*
+        a mood, genre or era, but no copyrighted characters, logos, brand names or artwork are
+        reproduced. Requests with reference pictures and a clear centrepiece get built first.
+  - type: input
+    id: name
+    attributes:
+      label: Theme name (working title)
+      placeholder: "e.g. Deep Sea, Cyber Shrine, Arctic Signal"
+    validations:
+      required: true
+  - type: textarea
+    id: vibe
+    attributes:
+      label: The vibe
+      description: Describe the feeling in a few sentences. What should someone think when they see your desktop?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference pictures
+      description: Links or drag images in. Moodboards, colours, scenes. (They're for mood only; nothing gets copied.)
+  - type: input
+    id: colours
+    attributes:
+      label: Colours
+      description: Main colour, accent colour, background.
+      placeholder: "e.g. deep teal, electric cyan accents, near-black background"
+    validations:
+      required: true
+  - type: textarea
+    id: centrepiece
+    attributes:
+      label: The centrepiece (what replaces the eye)
+      description: A scene, an object, a creature, a working widget (terminal, mini-game, visualiser)...
+    validations:
+      required: true
+  - type: textarea
+    id: modes
+    attributes:
+      label: Passive / Kill / Sleep
+      description: How should each mode look or behave? What happens on the switch into Kill?
+  - type: textarea
+    id: second_screen
+    attributes:
+      label: Second screen
+      description: What should other monitors show?
+  - type: checkboxes
+    id: extras
+    attributes:
+      label: Extras you'd want
+      options:
+        - label: Matching cursors
+        - label: Matching UI sounds
+        - label: Windows / taskbar / Start menu styles
+        - label: Opera GX mod
+        - label: Steam colours
+        - label: Discord theme
+  - type: textarea
+    id: anything
+    attributes:
+      label: Anything else
