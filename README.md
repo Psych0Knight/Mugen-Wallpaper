@@ -408,7 +408,7 @@ support it on Patreon:
 
 ### 👉 **[patreon.com/cw/PsychoKnight](https://www.patreon.com/cw/PsychoKnight)**
 
-Supporters get early previews of upcoming themes and a say in which theme is built next.
+Supporters help fund future themes.
 
 Starring the repo and sharing screenshots helps too.
 
