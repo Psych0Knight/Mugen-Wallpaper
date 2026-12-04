@@ -1,0 +1,41 @@
+name: 🐞 Bug report
+description: Something isn't working.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please attach **logs\setup_report.txt** and **logs\helper.log** from your Kill Mode
+        folder. Check them first: they contain app names and window titles.
+  - type: input
+    id: version
+    attributes:
+      label: Kill Mode version
+      description: Shown at the bottom of the SYS panel.
+      placeholder: "v3.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+  - type: input
+    id: screens
+    attributes:
+      label: Screens
+      description: How many monitors, and their resolutions.
+      placeholder: "2 - 1920x1080 + 1680x1050"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: Drag in setup_report.txt, helper.log and any screenshots.
